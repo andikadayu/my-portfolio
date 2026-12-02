@@ -1,0 +1,243 @@
+{
+  "title": "Choose the visual world for Andika Dayu's portfolio",
+  "question": "The roll assigned Precision Instrument Spec Sheet (Candidate 4). Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Precision Instrument Spec Sheet",
+      "kicker": "THE ROLL",
+      "lineage": "Tektronix & Teenage Engineering technical datasheets",
+      "thesis": "The portfolio as a calibrated engineering specification sheet: tabular clarity, razor-sharp 1px hairlines, and crisp system schematics.",
+      "palette": [
+        "#f4f3ef",
+        "#141413",
+        "#e04f26",
+        "#6e6d68"
+      ],
+      "materials": [
+        "matte instrument ivory",
+        "1px hairline rules",
+        "anodized dark mode"
+      ],
+      "viewport": "Top spec header with live availability, bold sans/mono identity block, 3-column metrics strip, and inline SVG microservices topology diagram.",
+      "risk": "Can feel sterile if spacing and typographic hierarchy lose warmth.",
+      "raised": [
+        {
+          "from": "games-toys-physics-play-brick-build-instructions",
+          "raise": "Each project includes a 1:1 zoomed architectural call-out schematic."
+        },
+        {
+          "from": "graphic-worlds-publishing-busytown-cross-section",
+          "raise": "Skills read as a labeled system-layer cutaway with hairline pointers."
+        },
+        {
+          "from": "pop-culture-shelf-arcade-marquee-row",
+          "raise": "Active Venturo role carries a lit live-status band."
+        },
+        {
+          "from": "reefs-bioluminescent-nocturnal-plankton-wake-stars",
+          "raise": "Quiet resting surface that lights up with signal accents on pointer/focus."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Architectural Systems Monograph",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Swiss technical monographs & editorial engineering docs",
+      "thesis": "An editorial systems monograph where work history, stack, and projects read like a bound architecture manual.",
+      "palette": [
+        "#fafaf8",
+        "#111315",
+        "#2563eb",
+        "#64748b"
+      ],
+      "materials": [
+        "uncoated bond paper",
+        "Swiss grid rules",
+        "editorial grotesk"
+      ],
+      "viewport": "Asymmetric 12-column Swiss grid with oversized name, concise backend positioning, and immediate work-history index.",
+      "risk": "Also the direction most senior-engineer portfolios land on.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-jackfield",
+      "kind": "challenger",
+      "catalogId": "operate-b-normalled-jackfield",
+      "label": "Normalled Jackfield Schedule",
+      "verdict": "competitive",
+      "lineage": "Broadcast & telecom machine-room patch schedules",
+      "thesis": "Numbered lanes on black glass where active and past roles connect via unbroken, cross-ticked, and gapped signal rails.",
+      "palette": [
+        "#0b0c0e",
+        "#f59e0b",
+        "#e5e7eb",
+        "#374151"
+      ],
+      "materials": [
+        "unlit black glass",
+        "signal amber lines",
+        "condensed grotesk"
+      ],
+      "viewport": "Numbered lanes 01-06 on black glass with inverted amber title block and SVG link-rail status per role.",
+      "case": "Fuses cleanly with microservices/gRPC identity; loses narrowly on recruiter scanability compared to a spec sheet.",
+      "risk": "Dark-only aesthetic requires careful contrast tuning for light-mode toggle.",
+      "html": ".impeccable/mocks/decision/challenger-jackfield.html",
+      "comp": ".impeccable/mocks/decision/challenger-jackfield.png",
+      "hero": "https://impeccable.style/worlds/cards/operate-b-normalled-jackfield-hero.webp"
+    },
+    {
+      "id": "challenger-split-flap",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-split-flap-concourse",
+      "label": "Split-Flap Concourse Board",
+      "verdict": "competitive",
+      "lineage": "Rail concourse departure boards",
+      "thesis": "A ruled departure board of roles, stack, and shipped systems in fixed-cell condensed type with status lamps.",
+      "palette": [
+        "#121316",
+        "#f3f4f6",
+        "#fbbf24",
+        "#4b5563"
+      ],
+      "materials": [
+        "matte black flaps",
+        "brushed steel frame",
+        "amber status lamps"
+      ],
+      "viewport": "Full-width ruled board with condensed uppercase headers, active role lamp, and tabular stack columns.",
+      "case": "Strong tabular clarity for scanning experience; transit metaphor is less specific to backend engineering.",
+      "risk": "Can feel repetitive across long narrative descriptions.",
+      "html": ".impeccable/mocks/decision/challenger-split-flap.html",
+      "comp": ".impeccable/mocks/decision/challenger-split-flap.png",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp"
+    },
+    {
+      "id": "challenger-brick",
+      "kind": "challenger",
+      "catalogId": "games-toys-physics-play-brick-build-instructions",
+      "label": "Brick Build Instructions",
+      "verdict": "declined",
+      "lineage": "Exploded-step assembly booklets",
+      "thesis": "Numbered exploded steps on sky-blue pages with 1:1 piece call-out boxes.",
+      "palette": [
+        "#8ecae6",
+        "#111111",
+        "#d62828",
+        "#fcbf49"
+      ],
+      "materials": [
+        "sky-blue paper",
+        "keyline ink"
+      ],
+      "viewport": "Parts inventory up front with numbered step call-outs.",
+      "case": "Too toy-like for senior backend/microservices recruiting.",
+      "kept": "1:1 zoomed architectural call-out boxes on project cards.",
+      "hero": "https://impeccable.style/worlds/cards/games-toys-physics-play-brick-build-instructions-hero.webp"
+    },
+    {
+      "id": "challenger-busytown",
+      "kind": "challenger",
+      "catalogId": "graphic-worlds-publishing-busytown-cross-section",
+      "label": "Busytown Cross-Section",
+      "verdict": "declined",
+      "lineage": "Cutaway illustrated reference spreads",
+      "thesis": "A continuous gouache cutaway scene with small printed labels on every part.",
+      "palette": [
+        "#ffffff",
+        "#c1121f",
+        "#ffb703",
+        "#2a9d8f"
+      ],
+      "materials": [
+        "gouache flats",
+        "warm brown ink"
+      ],
+      "viewport": "Pannable cutaway spread with labeled workers.",
+      "case": "Illustration-heavy; clashes with backend systems positioning.",
+      "kept": "Labeled system-layer cutaway with hairline pointers for skills.",
+      "hero": "https://impeccable.style/worlds/cards/graphic-worlds-publishing-busytown-cross-section-hero.webp"
+    },
+    {
+      "id": "challenger-arcade",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-arcade-marquee-row",
+      "label": "Arcade Marquee Row",
+      "verdict": "declined",
+      "lineage": "Backlit arcade cabinet aisles",
+      "thesis": "Backlit painted logotypes glowing above each project cabinet.",
+      "palette": [
+        "#09090b",
+        "#06b6d4",
+        "#ec4899",
+        "#f8fafc"
+      ],
+      "materials": [
+        "backlit acrylic",
+        "phosphor type"
+      ],
+      "viewport": "Dark aisle with glowing marquee header bands.",
+      "case": "Entertainment-oriented; weakens enterprise backend credibility.",
+      "kept": "Lit active-state band highlighting the current role.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-arcade-marquee-row-hero.webp"
+    },
+    {
+      "id": "challenger-plankton",
+      "kind": "challenger",
+      "catalogId": "reefs-bioluminescent-nocturnal-plankton-wake-stars",
+      "label": "Bioluminescent Wake",
+      "verdict": "declined",
+      "lineage": "Nocturnal sea bioluminescence",
+      "thesis": "A dark canvas that ignites along pointer wakes and fades back to rest.",
+      "palette": [
+        "#030712",
+        "#38bdf8",
+        "#0284c7"
+      ],
+      "materials": [
+        "black water",
+        "electric cyan glow"
+      ],
+      "viewport": "Luminous letterforms over a reactive particle field.",
+      "case": "Ambient nature metaphor obscures technical clarity.",
+      "kept": "Quiet resting surface that lights up on direct pointer/focus.",
+      "hero": "https://impeccable.style/worlds/cards/reefs-bioluminescent-nocturnal-plankton-wake-stars-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Clean Developer Standard",
+    "thesis": "The familiar modern developer portfolio executed cleanly with crisp typography and dark/light support.",
+    "palette": [
+      "#ffffff",
+      "#0f172a",
+      "#3b82f6"
+    ],
+    "materials": [
+      "clean cards",
+      "neutral surface"
+    ],
+    "viewport": "Centered intro, role tags, CTA buttons, and structured section grid.",
+    "risk": "Indistinguishable from standard developer portfolios by design.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}

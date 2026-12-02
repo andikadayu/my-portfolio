@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architectural Systems Monograph</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #fafaf8; color: #111315; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  .top { display: flex; justify-content: space-between; padding: 24px 64px; border-bottom: 1px solid #e2e4e8; font-size: 14px; }
+  .nav { display: flex; gap: 32px; color: #64748b; }
+  .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 64px; height: calc(900px - 69px); }
+  .left { grid-column: 1 / 8; display: flex; flex-direction: column; justify-content: space-between; }
+  h1 { font-size: 72px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; }
+  .lead { font-size: 22px; line-height: 1.5; color: #475569; margin-top: 28px; max-width: 640px; }
+  .actions { display: flex; gap: 16px; margin-top: 36px; }
+  .btn { padding: 14px 28px; background: #2563eb; color: #fff; font-weight: 600; font-size: 14px; border: none; border-radius: 6px; }
+  .btn-out { padding: 14px 28px; border: 1px solid #cbd5e1; color: #111315; font-weight: 600; font-size: 14px; border-radius: 6px; background: transparent; }
+  .right { grid-column: 9 / 13; border-left: 1px solid #e2e4e8; padding-left: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .exp-item { padding: 20px 0; border-bottom: 1px solid #e2e4e8; }
+  .exp-role { font-weight: 600; font-size: 16px; }
+  .exp-meta { font-size: 13px; color: #64748b; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <strong>Andika Dayu</strong>
+    <nav class="nav"><span>About</span><span>Skills</span><span>Experience</span><span>Projects</span><span>Contact</span></nav>
+    <span style="color:#2563eb;font-weight:600;">Malang · Remote</span>
+  </header>
+  <main class="wrap">
+    <section class="left">
+      <div>
+        <h1>Backend &amp; Full-Stack Systems Engineer</h1>
+        <p class="lead">Muhammad Andika Dayu Anglita Putra — architecting Go and C# .NET microservices, gRPC APIs, and Next.js enterprise applications.</p>
+        <div class="actions">
+          <button class="btn">Contact Me</button>
+          <button class="btn-out">View Work</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:48px;border-top:1px solid #e2e4e8;padding-top:24px;">
+        <div><strong style="font-size:32px;">3+</strong><div style="color:#64748b;font-size:13px;">Years Experience</div></div>
+        <div><strong style="font-size:32px;">20+</strong><div style="color:#64748b;font-size:13px;">Technologies</div></div>
+        <div><strong style="font-size:32px;">10+</strong><div style="color:#64748b;font-size:13px;">Projects Shipped</div></div>
+      </div>
+    </section>
+    <aside class="right">
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#64748b;margin-bottom:16px;">Experience Index</div>
+        <div class="exp-item"><div class="exp-role">Full Stack Developer</div><div class="exp-meta">PT Venturo Pro Indonesia · Oct 2022 – Present</div></div>
+        <div class="exp-item"><div class="exp-role">Full Stack Developer</div><div class="exp-meta">CV Global Solusindo · Jul 2021 – Feb 2022</div></div>
+        <div class="exp-item"><div class="exp-role">Software Intern</div><div class="exp-meta">PT Internusa Cipta Solusi Perdana · 2019 – 2020</div></div>
+      </div>
+      <div style="font-size:13px;color:#64748b;">dikapolk@gmail.com · github.com/andikadayu</div>
+    </aside>
+  </main>
+</body>
+</html>

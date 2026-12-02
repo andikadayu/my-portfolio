@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Normalled Jackfield Schedule</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #0b0c0e; color: #e5e7eb; font-family: ui-sans-serif, system-ui, sans-serif; }
+  .shell { display: grid; grid-template-columns: 240px 1fr; height: 900px; padding: 0 36px; }
+  .legend { border-right: 1px solid #f59e0b; padding: 36px 24px 36px 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .amber-plate { background: #f59e0b; color: #0b0c0e; padding: 24px; font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em; }
+  .lanes { padding: 36px 0 36px 36px; display: flex; flex-direction: column; justify-content: space-between; }
+  .lane { display: grid; grid-template-columns: 64px 260px 1fr 220px; align-items: center; padding: 22px 0; border-bottom: 1px solid #1f2937; }
+  .num { font-family: ui-monospace, monospace; color: #f59e0b; font-size: 14px; }
+  .title { font-size: 20px; font-weight: 600; }
+  .detail { color: #9ca3af; font-size: 14px; }
+  .rail { height: 2px; background: #f59e0b; position: relative; }
+  .rail.gapped { background: repeating-linear-gradient(90deg, #f59e0b 0 18px, transparent 18px 28px); }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="legend">
+      <div>
+        <div class="amber-plate">ANDIKA<br>DAYU</div>
+        <div style="margin-top:24px;font-family:ui-monospace,monospace;font-size:12px;color:#f59e0b;line-height:1.8;">
+          01 / ABOUT<br>02 / STACK<br>03 / EXPERIENCE<br>04 / PROJECTS<br>05 / CONTACT
+        </div>
+      </div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:#9ca3af;">MALANG, ID<br>REMOTE READY</div>
+    </aside>
+    <main class="lanes">
+      <div>
+        <div style="font-family:ui-monospace,monospace;font-size:12px;color:#f59e0b;margin-bottom:12px;">PATCH SCHEDULE // BACKEND &amp; MICROSERVICES</div>
+        <h1 style="font-size:52px;font-weight:700;letter-spacing:-0.02em;">Go · C# .NET · gRPC · Next.js</h1>
+      </div>
+      <div>
+        <div class="lane"><span class="num">01</span><span class="title">PT Venturo Pro Indonesia</span><span class="detail">Full Stack Developer · Go, C# .NET, RabbitMQ, Redis</span><div class="rail"></div></div>
+        <div class="lane"><span class="num">02</span><span class="title">CV Global Solusindo</span><span class="detail">Full Stack Developer · Python, Java Android, Firebase</span><div class="rail gapped"></div></div>
+        <div class="lane"><span class="num">03</span><span class="title">Microservices API Platform</span><span class="detail">Go &amp; C# · 60% faster response via gRPC &amp; MQ</span><div class="rail"></div></div>
+        <div class="lane"><span class="num">04</span><span class="title">Enterprise Admin Dashboard</span><span class="detail">Next.js SSR · Tailwind · Redux · TypeScript</span><div class="rail"></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f59e0b;padding-top:20px;">
+        <span style="font-family:ui-monospace,monospace;font-size:13px;color:#f59e0b;">dikapolk@gmail.com · @andikadayu</span>
+        <button style="background:#f59e0b;color:#0b0c0e;border:none;padding:12px 24px;font-weight:700;font-family:ui-monospace,monospace;">OPEN CONTACT</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

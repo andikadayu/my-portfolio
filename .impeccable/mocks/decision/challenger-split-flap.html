@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Split-Flap Concourse Board</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #121316; color: #f3f4f6; font-family: ui-monospace, monospace; padding: 36px 48px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #fbbf24; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 48px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .board { border: 1px solid #2d3038; background: #181a1f; }
+  .row { display: grid; grid-template-columns: 110px 320px 1fr 180px; padding: 20px 24px; border-bottom: 1px solid #2d3038; align-items: center; font-size: 16px; }
+  .hdr { font-size: 12px; color: #9ca3af; letter-spacing: 0.1em; background: #0f1013; }
+  .flap { background: #0b0c0e; padding: 8px 12px; border: 1px solid #2d3038; display: inline-block; }
+  .lamp { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fbbf24; margin-right: 8px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>ANDIKA DAYU // DEPARTURES</h1>
+    <div style="color:#fbbf24;font-size:14px;">BACKEND &amp; MICROSERVICES · MALANG, ID</div>
+  </div>
+  <div class="board">
+    <div class="row hdr"><span>STATUS</span><span>SYSTEM / ROLE</span><span>STACK</span><span>TENURE</span></div>
+    <div class="row"><span><span class="lamp"></span>ACTIVE</span><span><span class="flap">VENTURO PRO</span></span><span>GO · C# .NET · GRPC · RABBITMQ · REDIS</span><span>2022–NOW</span></div>
+    <div class="row"><span style="color:#9ca3af;">LOGGED</span><span><span class="flap">GLOBAL SOLUSINDO</span></span><span>PYTHON · JAVA ANDROID · FIREBASE · IOT</span><span>2021–2022</span></div>
+    <div class="row"><span style="color:#9ca3af;">LOGGED</span><span><span class="flap">INTERNUSA CIPTA</span></span><span>LARAVEL · PHP · MYSQL · DATA OPS</span><span>2019–2020</span></div>
+    <div class="row"><span><span class="lamp"></span>SHIPPED</span><span><span class="flap">API PLATFORM</span></span><span>GO · C# · GRPC · RABBITMQ · DOCKER</span><span>PROD</span></div>
+    <div class="row"><span><span class="lamp"></span>SHIPPED</span><span><span class="flap">ADMIN DASHBOARD</span></span><span>NEXT.JS · TYPESCRIPT · TAILWIND · REDUX</span><span>PROD</span></div>
+  </div>
+  <div style="margin-top:32px;display:flex;justify-content:space-between;align-items:center;">
+    <div style="font-size:18px;color:#9ca3af;">3+ YRS EXP · 20+ TECH · 10+ SYSTEMS</div>
+    <button style="background:#fbbf24;color:#121316;padding:14px 28px;border:none;font-weight:700;font-family:inherit;font-size:15px;">CONTACT: DIKAPOLK@GMAIL.COM</button>
+  </div>
+</body>
+</html>
