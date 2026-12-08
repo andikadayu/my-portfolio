@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, type KeyboardEvent } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MapPinIcon } from "@/components/icons";
 
 const roles = [
@@ -46,24 +46,27 @@ const nodeSpecs: Record<NodeId, { label: string; detail: string }> = {
 
 const RoleTicker = () => {
   const [roleIndex, setRoleIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const id = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % roles.length);
     }, 2800);
     return () => clearInterval(id);
-  }, []);
+  }, [shouldReduceMotion]);
 
   return (
     <span className="inline-flex overflow-hidden h-5 items-center">
       <AnimatePresence mode="wait">
         <motion.span
           key={roles[roleIndex]}
-          initial={{ y: 10, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -10, opacity: 0 }}
+          exit={shouldReduceMotion ? undefined : { y: -10, opacity: 0 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] as const }}
-          className="font-mono-code text-xs sm:text-sm font-medium text-[var(--accent)]"
+          className="font-mono-code text-xs sm:text-sm font-medium text-[var(--accent-text)]"
         >
           {roles[roleIndex]}
         </motion.span>
@@ -74,7 +77,17 @@ const RoleTicker = () => {
 
 const MicroservicesSchematic = () => {
   const [activeNode, setActiveNode] = useState<NodeId>("go");
+  const shouldReduceMotion = useReducedMotion();
   const currentSpec = nodeSpecs[activeNode];
+  const selectNode = (node: NodeId) => setActiveNode(node);
+  const handleNodeKeyDown = (
+    event: KeyboardEvent<SVGGElement>,
+    node: NodeId
+  ) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    selectNode(node);
+  };
 
   return (
     <div className="border border-[var(--border)] bg-[var(--bg-card)] p-4 rounded-[2px]">
@@ -82,7 +95,7 @@ const MicroservicesSchematic = () => {
         <span className="font-mono-code text-[11px] tracking-[0.08em] uppercase text-[var(--text-muted)]">
           Microservices Topology
         </span>
-        <span className="font-mono-code text-[10px] text-[var(--accent)] uppercase tracking-[0.06em]">
+        <span className="font-mono-code text-[10px] text-[var(--accent-text)] uppercase tracking-[0.06em]">
           Interactive · gRPC / AMQP
         </span>
       </div>
@@ -91,7 +104,7 @@ const MicroservicesSchematic = () => {
         width="100%"
         viewBox="0 0 360 136"
         className="block w-full h-auto"
-        role="img"
+        role="group"
         aria-label="Interactive microservices architecture schematic connecting API Gateway to Go gRPC, C# .NET, and Redis/RabbitMQ"
       >
         {/* Connection paths with draw-in */}
@@ -99,7 +112,7 @@ const MicroservicesSchematic = () => {
           x1="92" y1="68" x2="136" y2="32"
           stroke={activeNode === "gw" || activeNode === "go" ? "var(--accent)" : "var(--border-strong)"}
           strokeWidth={activeNode === "gw" || activeNode === "go" ? "1.75" : "1.1"}
-          initial={{ pathLength: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         />
@@ -107,7 +120,7 @@ const MicroservicesSchematic = () => {
           x1="92" y1="68" x2="136" y2="104"
           stroke={activeNode === "gw" || activeNode === "dotnet" ? "var(--accent)" : "var(--border-strong)"}
           strokeWidth={activeNode === "gw" || activeNode === "dotnet" ? "1.75" : "1.1"}
-          initial={{ pathLength: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
         />
@@ -115,7 +128,7 @@ const MicroservicesSchematic = () => {
           x1="232" y1="32" x2="268" y2="68"
           stroke={activeNode === "go" || activeNode === "mq" ? "var(--accent)" : "var(--border-strong)"}
           strokeWidth={activeNode === "go" || activeNode === "mq" ? "1.75" : "1.1"}
-          initial={{ pathLength: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         />
@@ -123,30 +136,41 @@ const MicroservicesSchematic = () => {
           x1="232" y1="104" x2="268" y2="68"
           stroke={activeNode === "dotnet" || activeNode === "mq" ? "var(--accent)" : "var(--border-strong)"}
           strokeWidth={activeNode === "dotnet" || activeNode === "mq" ? "1.75" : "1.1"}
-          initial={{ pathLength: 0 }}
+          initial={shouldReduceMotion ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
         />
 
         {/* Dual-lane telemetry packets */}
-        <motion.circle
-          r="3"
-          fill="var(--accent)"
-          animate={{ cx: [92, 136, 232, 268], cy: [68, 32, 32, 68], opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.circle
-          r="2.5"
-          fill="var(--text-primary)"
-          animate={{ cx: [92, 136, 232, 268], cy: [68, 104, 104, 68], opacity: [0, 0.85, 0.85, 0] }}
-          transition={{ duration: 2.6, delay: 1.3, repeat: Infinity, ease: "easeInOut" }}
-        />
+        {!shouldReduceMotion && (
+          <>
+            <motion.circle
+              r="3"
+              fill="var(--accent)"
+              animate={{ cx: [92, 136, 232, 268], cy: [68, 32, 32, 68], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.circle
+              r="2.5"
+              fill="var(--text-primary)"
+              animate={{ cx: [92, 136, 232, 268], cy: [68, 104, 104, 68], opacity: [0, 0.85, 0.85, 0] }}
+              transition={{ duration: 2.6, delay: 1.3, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </>
+        )}
 
         {/* Nodes */}
         <g
-          className="cursor-pointer"
-          onMouseEnter={() => setActiveNode("gw")}
-          onClick={() => setActiveNode("gw")}
+          role="button"
+          tabIndex={0}
+          aria-pressed={activeNode === "gw"}
+          aria-label={`${nodeSpecs.gw.label}: ${nodeSpecs.gw.detail}`}
+          aria-controls="topology-node-readout"
+          className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+          onFocus={() => selectNode("gw")}
+          onMouseEnter={() => selectNode("gw")}
+          onClick={() => selectNode("gw")}
+          onKeyDown={(event) => handleNodeKeyDown(event, "gw")}
         >
           <rect
             x="8" y="46" width="84" height="44" rx="2"
@@ -156,7 +180,7 @@ const MicroservicesSchematic = () => {
           />
           <text
             x="50" y="72" fontSize="11" fontFamily="'JetBrains Mono Variable', monospace"
-            fill={activeNode === "gw" ? "var(--accent)" : "var(--text-primary)"}
+            fill={activeNode === "gw" ? "var(--accent-text)" : "var(--text-primary)"}
             textAnchor="middle"
           >
             API GW
@@ -164,9 +188,16 @@ const MicroservicesSchematic = () => {
         </g>
 
         <g
-          className="cursor-pointer"
-          onMouseEnter={() => setActiveNode("go")}
-          onClick={() => setActiveNode("go")}
+          role="button"
+          tabIndex={0}
+          aria-pressed={activeNode === "go"}
+          aria-label={`${nodeSpecs.go.label}: ${nodeSpecs.go.detail}`}
+          aria-controls="topology-node-readout"
+          className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+          onFocus={() => selectNode("go")}
+          onMouseEnter={() => selectNode("go")}
+          onClick={() => selectNode("go")}
+          onKeyDown={(event) => handleNodeKeyDown(event, "go")}
         >
           <rect
             x="136" y="10" width="96" height="44" rx="2"
@@ -176,7 +207,7 @@ const MicroservicesSchematic = () => {
           />
           <text
             x="184" y="36" fontSize="11" fontFamily="'JetBrains Mono Variable', monospace"
-            fill={activeNode === "go" ? "var(--accent)" : "var(--text-primary)"}
+            fill={activeNode === "go" ? "var(--accent-text)" : "var(--text-primary)"}
             textAnchor="middle"
           >
             Go / gRPC
@@ -184,9 +215,16 @@ const MicroservicesSchematic = () => {
         </g>
 
         <g
-          className="cursor-pointer"
-          onMouseEnter={() => setActiveNode("dotnet")}
-          onClick={() => setActiveNode("dotnet")}
+          role="button"
+          tabIndex={0}
+          aria-pressed={activeNode === "dotnet"}
+          aria-label={`${nodeSpecs.dotnet.label}: ${nodeSpecs.dotnet.detail}`}
+          aria-controls="topology-node-readout"
+          className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+          onFocus={() => selectNode("dotnet")}
+          onMouseEnter={() => selectNode("dotnet")}
+          onClick={() => selectNode("dotnet")}
+          onKeyDown={(event) => handleNodeKeyDown(event, "dotnet")}
         >
           <rect
             x="136" y="82" width="96" height="44" rx="2"
@@ -196,7 +234,7 @@ const MicroservicesSchematic = () => {
           />
           <text
             x="184" y="108" fontSize="11" fontFamily="'JetBrains Mono Variable', monospace"
-            fill={activeNode === "dotnet" ? "var(--accent)" : "var(--text-primary)"}
+            fill={activeNode === "dotnet" ? "var(--accent-text)" : "var(--text-primary)"}
             textAnchor="middle"
           >
             C# .NET
@@ -204,13 +242,20 @@ const MicroservicesSchematic = () => {
         </g>
 
         <g
-          className="cursor-pointer"
-          onMouseEnter={() => setActiveNode("mq")}
-          onClick={() => setActiveNode("mq")}
+          role="button"
+          tabIndex={0}
+          aria-pressed={activeNode === "mq"}
+          aria-label={`${nodeSpecs.mq.label}: ${nodeSpecs.mq.detail}`}
+          aria-controls="topology-node-readout"
+          className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+          onFocus={() => selectNode("mq")}
+          onMouseEnter={() => selectNode("mq")}
+          onClick={() => selectNode("mq")}
+          onKeyDown={(event) => handleNodeKeyDown(event, "mq")}
         >
           <rect
             x="268" y="46" width="84" height="44" rx="2"
-            fill={activeNode === "mq" ? "var(--accent)" : "var(--text-primary)"}
+            fill={activeNode === "mq" ? "var(--text-on-accent)" : "var(--bg-base)"}
           />
           <text
             x="310" y="72" fontSize="11" fontFamily="'JetBrains Mono Variable', monospace"
@@ -223,16 +268,21 @@ const MicroservicesSchematic = () => {
       </svg>
 
       {/* Live node readout */}
-      <div className="mt-3 pt-3 border-t border-[var(--border)] min-h-[44px]">
+      <div
+        id="topology-node-readout"
+        className="mt-3 pt-3 border-t border-[var(--border)] min-h-[44px]"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNode}
-            initial={{ opacity: 0, y: 4 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: "easeOut" }}
           >
-            <div className="font-mono-code text-[10px] tracking-[0.06em] uppercase text-[var(--accent)]">
+            <div className="font-mono-code text-[10px] tracking-[0.06em] uppercase text-[var(--accent-text)]">
               {currentSpec.label}
             </div>
             <div className="text-xs text-[var(--text-secondary)] mt-0.5 leading-snug">
@@ -314,7 +364,7 @@ const About = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="inline-flex items-center justify-center px-6 py-3.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-mono-code text-xs tracking-[0.06em] uppercase font-medium rounded-[2px] transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--text-on-accent)] hover:text-[var(--text-on-accent-hover)] font-mono-code text-xs tracking-[0.06em] uppercase font-medium rounded-[2px] transition-colors"
               >
                 Get in Touch
               </motion.a>
@@ -323,7 +373,7 @@ const About = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="inline-flex items-center justify-center px-6 py-3.5 border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-mono-code text-xs tracking-[0.06em] uppercase font-medium rounded-[2px] transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3.5 border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] font-mono-code text-xs tracking-[0.06em] uppercase font-medium rounded-[2px] transition-colors"
               >
                 Inspect Projects
               </motion.a>
@@ -380,14 +430,14 @@ const About = () => {
           </div>
 
           <div className="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 font-mono-code text-[11px] text-[var(--text-muted)]">
-            <a href="mailto:dikapolk@gmail.com" className="hover:text-[var(--accent)] transition-colors">
+            <a href="mailto:dikapolk@gmail.com" className="hover:text-[var(--accent-text)] transition-colors">
               dikapolk@gmail.com
             </a>
             <a
-              href="http://t.me/andikadayu"
+              href="https://t.me/andikadayu"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--accent)] transition-colors"
+              className="hover:text-[var(--accent-text)] transition-colors"
             >
               @andikadayu
             </a>

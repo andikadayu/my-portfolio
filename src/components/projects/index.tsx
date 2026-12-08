@@ -36,8 +36,8 @@ const projects: ProjectItem[] = [
     id: "SYS-03",
     title: "Microservices API Platform",
     description:
-      "High-performance API layer via Go and C# microservices. RabbitMQ message queues and gRPC inter-service communication cut response times by 60%.",
-    scope: "60% faster response times · gRPC contracts · Async RabbitMQ queues",
+      "Go and C# microservices connected through RabbitMQ message queues and gRPC inter-service communication.",
+    scope: "Go / C# services · gRPC contracts · Async RabbitMQ queues",
     tech: ["Go", "C#", "RabbitMQ", "gRPC", "Docker"],
     lang: "Go",
     nodes: ["Go / gRPC", "RabbitMQ", "C# Worker"],
@@ -123,7 +123,7 @@ const ProjectCallout = ({
       </text>
 
       <rect x="114" y="8" width="92" height="32" rx="2" fill="var(--bg-card)" stroke="var(--accent)" strokeWidth="1.25" />
-      <text x="160" y="28" fontSize="10" fontFamily="'JetBrains Mono Variable', monospace" fill="var(--accent)" textAnchor="middle">
+      <text x="160" y="28" fontSize="10" fontFamily="'JetBrains Mono Variable', monospace" fill="var(--accent-text)" textAnchor="middle">
         {nodes[1]}
       </text>
 
@@ -154,12 +154,12 @@ const ProjectCard = ({ project, index }: { project: ProjectItem; index: number }
           <span className="font-mono-code text-[11px] tracking-[0.06em] uppercase text-[var(--text-muted)]">
             {project.id}
           </span>
-          <span className="px-2.5 py-0.5 rounded-[2px] border border-[var(--border)] font-mono-code text-[11px] text-[var(--accent)]">
+          <span className="px-2.5 py-0.5 rounded-[2px] border border-[var(--border)] font-mono-code text-[11px] text-[var(--accent-text)]">
             {project.lang}
           </span>
         </div>
 
-        <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-3 group-hover:text-[var(--accent)] transition-colors">
+        <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-3 group-hover:text-[var(--accent-text)] transition-colors">
           {project.title}
         </h3>
 

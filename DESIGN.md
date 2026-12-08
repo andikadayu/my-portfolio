@@ -19,6 +19,9 @@
 | `--text-secondary` | `#3d3c38` | `#c5c2b8` | Body copy |
 | `--text-muted` | `#6e6d68` | `#9c9b94` | Spec labels, metadata, and nav links |
 | `--accent` | `#e04f26` | `#ff6b3d` | Signal-orange primary CTAs, active status, and highlights |
+| `--accent-text` | `#a93818` | `#ff6b3d` | Accessible accent text on neutral surfaces |
+| `--text-on-accent` | `#141413` | `#111210` | Text and selection foreground on accent surfaces |
+| `--text-on-accent-hover` | `#ffffff` | `#111210` | Primary CTA label on its hover surface |
 
 ## Typography
 
@@ -36,6 +39,6 @@
 
 ## Browser Surfaces
 
-- `::selection` uses `var(--accent)` with `#ffffff` text.
-- `caret-color` and `:focus-visible` outlines use `var(--accent)`.
+- `::selection` uses `var(--accent)` with `var(--text-on-accent)` text.
+- `caret-color` uses `var(--accent)`; `:focus-visible` outlines use `var(--accent-text)`.
 - Custom 6px scrollbar styled with `var(--bg-base)`, `var(--border)`, and `var(--accent)` hover state.

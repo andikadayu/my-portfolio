@@ -26,7 +26,7 @@ const contactMethods = [
     label: "Telegram",
     value: "@andikadayu",
     desc: "Fast async chat for quick introductions and scheduling",
-    link: "http://t.me/andikadayu",
+    link: "https://t.me/andikadayu",
   },
 ];
 
@@ -106,13 +106,13 @@ const Contact = () => (
                     <div className="font-mono-code text-[11px] tracking-[0.06em] uppercase text-[var(--text-muted)]">
                       {method.label}
                     </div>
-                    <div className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                    <div className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors">
                       {method.value}
                     </div>
                     <div className="text-xs text-[var(--text-secondary)]">{method.desc}</div>
                   </div>
                 </div>
-                <span className="font-mono-code text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
+                <span className="font-mono-code text-xs text-[var(--text-muted)] group-hover:text-[var(--accent-text)] transition-colors">
                   ↗
                 </span>
               </motion.a>
@@ -157,13 +157,13 @@ const Contact = () => (
                   <div className="font-mono-code text-[11px] tracking-[0.06em] uppercase text-[var(--text-muted)]">
                     {item.label}
                   </div>
-                  <div className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                  <div className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors">
                     {item.handle}
                   </div>
                   <div className="text-xs text-[var(--text-secondary)]">{item.desc}</div>
                 </div>
               </div>
-              <span className="font-mono-code text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
+              <span className="font-mono-code text-xs text-[var(--text-muted)] group-hover:text-[var(--accent-text)] transition-colors">
                 ↗
               </span>
             </motion.a>

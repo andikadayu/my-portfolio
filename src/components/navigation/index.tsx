@@ -94,7 +94,7 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-14 flex items-center justify-between gap-4">
         <a
           href="#about"
-          className="font-mono-code text-xs tracking-[0.08em] uppercase font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
+          className="font-mono-code text-xs tracking-[0.08em] uppercase font-semibold text-[var(--text-primary)] hover:text-[var(--accent-text)] transition-colors whitespace-nowrap"
         >
           ANDIKA DAYU // SPEC-2026
         </a>
@@ -181,8 +181,8 @@ const Navigation = () => {
                   onClick={() => setIsOpen(false)}
                   className={`py-2.5 font-mono-code text-xs tracking-[0.06em] uppercase border-b border-[var(--border)] last:border-b-0 transition-colors ${
                     activeId === link.id
-                      ? "text-[var(--accent)] font-semibold"
-                      : "text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                      ? "text-[var(--accent-text)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:text-[var(--accent-text)]"
                   }`}
                 >
                   {link.label}

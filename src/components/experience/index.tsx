@@ -93,7 +93,7 @@ const Experience = () => {
                   {/* Period & Status */}
                   <div className="flex items-center gap-2.5">
                     {exp.current ? (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[var(--accent)] text-white font-mono-code text-[10px] tracking-[0.06em] uppercase font-semibold">
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[var(--accent)] text-[var(--text-on-accent)] font-mono-code text-[10px] tracking-[0.06em] uppercase font-semibold">
                         <span className="w-1.5 h-1.5 rounded-full bg-white pulse-soft" />
                         Active
                       </span>

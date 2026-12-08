@@ -40,7 +40,7 @@ Single-page static web application (Vite + React + TypeScript + Tailwind CSS v4 
 - Experience timeline (`src/components/experience/index.tsx`): PT Venturo Pro Indonesia (Full Stack Developer, Oct 2022 – Present), CV Global Solusindo (Full Stack Developer, Jul 2021 – Feb 2022), PT Internusa Cipta Solusi Perdana (Software Intern, Jun 2019 – Jun 2020).
 - Six project summaries (`src/components/projects/index.tsx`): Warehouse Management System, Enterprise Admin Dashboard, Microservices API Platform, Mobile & Desktop Suite, IoT & Embedded Systems, Web Crawling & Data Pipeline. Note: project `link` fields are currently `#` (no live URLs or project screenshots exist in `public/`); do not fabricate live URLs, metrics, or testimonials.
 - Stats (`src/components/about/index.tsx`): `3+` Years Experience, `20+` Technologies Mastered, `10+` Projects Shipped.
-- Contact & social links (`src/components/contact/index.tsx`): `dikapolk@gmail.com`, `http://t.me/andikadayu`, `https://github.com/andikadayu`, `https://github.com/andikaventuro`, LinkedIn profile.
+- Contact & social links (`src/components/contact/index.tsx`): `dikapolk@gmail.com`, `https://t.me/andikadayu`, `https://github.com/andikadayu`, `https://github.com/andikaventuro`, LinkedIn profile.
 
 ## Product Principles
 

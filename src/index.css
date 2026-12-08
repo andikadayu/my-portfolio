@@ -39,9 +39,12 @@
   --text-muted:     #6e6d68;
 
   --accent:         #e04f26;
+  --accent-text:    #a93818;
   --accent-hover:   #c43e19;
   --accent-soft:    rgba(224, 79, 38, 0.08);
   --accent-border:  rgba(224, 79, 38, 0.35);
+  --text-on-accent: #141413;
+  --text-on-accent-hover: #ffffff;
 }
 
 .dark {
@@ -57,9 +60,12 @@
   --text-muted:     #9c9b94;
 
   --accent:         #ff6b3d;
+  --accent-text:    #ff6b3d;
   --accent-hover:   #ff825c;
   --accent-soft:    rgba(255, 107, 61, 0.12);
   --accent-border:  rgba(255, 107, 61, 0.4);
+  --text-on-accent: #111210;
+  --text-on-accent-hover: #111210;
 }
 
 html {
@@ -78,11 +84,11 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--text-on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -129,4 +135,14 @@ a {
 }
 .pulse-soft {
   animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pulse-soft {
+    animation: none;
+  }
 }
