@@ -1,6 +1,6 @@
 # Andika Dayu — Portfolio
 
-Source for [andikadayu.my.id](https://andikadayu.my.id), the portfolio of Muhammad Andika Dayu Anglita Putra, a backend and full-stack developer in Malang, Indonesia.
+Source for [andikadayu.my.id](https://andikadayu.my.id), the portfolio of Muhammad Andika Dayu Anglita Putra, a full stack developer in Malang, Indonesia.
 
 It is a static single-page site with five sections: About, Skills, Experience, Projects and Contact.
 
@@ -43,7 +43,7 @@ npm run dev
 
 ```
 index.html          Page shell, SEO metadata, theme script
-public/             robots.txt, sitemap.xml, manifest.json
+public/             Icons, share image, manifest, robots.txt, sitemap.xml
 src/App.tsx         Section order
 src/index.css       Tailwind import and design tokens
 src/components/     One folder per section, plus shared icons

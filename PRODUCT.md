@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Recruiters, engineering managers, and prospective remote clients evaluating Muhammad Andika Dayu Anglita Putra (Andika Dayu) for Backend Developer, Microservices Architect, API Engineer, or Full-Stack Developer roles and technical engagements.
+Recruiters, engineering managers, and prospective remote clients evaluating Muhammad Andika Dayu Anglita Putra (Andika Dayu) for Full Stack Developer, Software Engineer, Backend Developer, API Engineer, or Microservices Architect roles and technical engagements.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ A personal portfolio website (`https://andikadayu.my.id`) that communicates Andi
 
 ## Positioning
 
-Hands-on backend and full-stack engineer based in Malang, Indonesia (open to remote work worldwide) with 3+ years of production experience across high-throughput microservices (Go, C# .NET, gRPC, RabbitMQ, Redis, MongoDB) and modern web admin interfaces (React, Next.js, TypeScript), alongside earlier mobile, desktop, and IoT/embedded work.
+Hands-on full-stack engineer based in Malang, Indonesia (open to remote work worldwide) with 5+ years of experience across high-throughput microservices (Go, C# .NET, gRPC, RabbitMQ, Redis, MongoDB) and modern web admin interfaces (React, Next.js, TypeScript), alongside earlier mobile, desktop, and IoT/embedded work.
 
 ## Operating Context
 
@@ -39,7 +39,7 @@ Single-page static web application (Vite + React + TypeScript + Tailwind CSS v4 
 
 - Experience timeline (`src/components/experience/index.tsx`): PT Venturo Pro Indonesia (Full Stack Developer, Oct 2022 – Present), CV Global Solusindo (Full Stack Developer, Jul 2021 – Feb 2022), PT Internusa Cipta Solusi Perdana (Software Intern, Jun 2019 – Jun 2020).
 - Six project summaries (`src/components/projects/index.tsx`): Warehouse Management System, Enterprise Admin Dashboard, Microservices API Platform, Mobile & Desktop Suite, IoT & Embedded Systems, Web Crawling & Data Pipeline. Note: project `link` fields are currently `#` (no live URLs or project screenshots exist in `public/`); do not fabricate live URLs, metrics, or testimonials.
-- Stats (`src/components/about/index.tsx`): `3+` Years Experience, `20+` Technologies Mastered, `10+` Projects Shipped.
+- Stats (`src/components/about/index.tsx`): `5+` Years Experience, `20+` Technologies Mastered, `10+` Projects Shipped.
 - Contact & social links (`src/components/contact/index.tsx`): `dikapolk@gmail.com`, `https://t.me/andikadayu`, `https://github.com/andikadayu`, `https://github.com/andikaventuro`, LinkedIn profile.
 
 ## Product Principles

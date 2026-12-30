@@ -31,7 +31,7 @@
 ## Layout & Components
 
 - **Container:** `max-w-7xl mx-auto` bounded by `border-x border-[var(--border)]`, with `border-b border-[var(--border)]` separating every section (`about`, `skills`, `experience`, `projects`, `contact`).
-- **Hero (`src/components/about/index.tsx`):** `1.35fr / 0.65fr` split grid. Left side holds location/role ticker, `Muhammad Andika Dayu` display heading, positioning copy, primary/secondary CTAs, and 3-column metrics strip (`3+`, `20+`, `10+`). Right side holds the `System Profile` spec table and an animated inline SVG `Microservices Topology` schematic.
+- **Hero (`src/components/about/index.tsx`):** `1.35fr / 0.65fr` split grid. Left side holds location/role ticker, `Muhammad Andika Dayu` display heading, positioning copy, primary/secondary CTAs, and 3-column metrics strip (`5+`, `20+`, `10+`). Right side holds the `System Profile` spec table and an animated inline SVG `Microservices Topology` schematic.
 - **Skills (`src/components/skills/index.tsx`):** 4-layer System Stack Matrix (`LAYER 01`–`LAYER 04`) with hairline pointers connecting layer titles to monospace capability tags.
 - **Experience (`src/components/experience/index.tsx`):** Expandable work-history ledger with a lit signal-orange top band and `ACTIVE` badge on the current role (`PT Venturo Pro Indonesia`).
 - **Projects (`src/components/projects/index.tsx`):** 2-column hairline grid (`SYS-01`–`SYS-06`), each with a 1:1 inline SVG architectural call-out schematic.

@@ -1,6 +1,6 @@
 # CLAUDE.md — AI Assistant Guide for andikadayu/my-portfolio
 
-Personal portfolio of **Muhammad Andika Dayu Anglita Putra**, a backend and full-stack developer in Malang, Indonesia. It is a static, single-page scroll site: no router, server, database, API or CMS.
+Personal portfolio of **Muhammad Andika Dayu Anglita Putra**, a full stack developer in Malang, Indonesia. It is a static, single-page scroll site: no router, server, database, API or CMS.
 
 - **Live URL:** https://andikadayu.my.id
 - **Stack:** Vite 7, React 19, TypeScript 5.9, Tailwind CSS 4, Framer Motion 12
@@ -33,7 +33,7 @@ index.html                  # Page shell: SEO meta, Open Graph, JSON-LD, theme s
 vercel.json                 # Security headers for the Vercel deployment
 vite.config.ts              # React + Tailwind plugins, @ alias
 tsconfig.json               # Strict TypeScript, @ alias
-public/                     # Copied to dist/ as is: robots.txt, sitemap.xml, manifest.json
+public/                     # Copied to dist/ as is: icons, share image, manifest.json, robots.txt, sitemap.xml
 src/
 ├── main.tsx                # Loads fonts and index.css, mounts <App/>
 ├── App.tsx                 # Section order, MotionConfig
@@ -64,9 +64,9 @@ All copy is hardcoded, mostly in typed or inferred `const` arrays at the top of 
 | Contact and social links | `contactMethods`, `socialLinks` in `src/components/contact/index.tsx` |
 | Navigation links | `navLinks` in `src/components/navigation/index.tsx` |
 | SEO meta, Open Graph, JSON-LD | `index.html` |
-| Crawler files, PWA manifest | `public/` |
+| Icons, share image, crawler files, PWA manifest | `public/` |
 
-Some facts appear in several places. When the job title, employer, years of experience or a contact link changes, check the components, `index.html`, `public/manifest.json` and `README.md`. When a section `id` changes, update `navLinks` and `public/sitemap.xml`.
+Some facts appear in several places. When the job title, employer, years of experience or a contact link changes, check the components, `index.html`, `public/manifest.json`, `PRODUCT.md` and `README.md`. The share image `public/og-image.png` also shows the job title. When a section `id` changes, update `navLinks` and `public/sitemap.xml`.
 
 Do not invent project URLs, metrics, clients or testimonials (see `PRODUCT.md`).
 
@@ -116,7 +116,6 @@ Do not invent project URLs, metrics, clients or testimonials (see `PRODUCT.md`).
 
 ## Known gaps
 
-- `index.html` references `/favicon.ico` and `/apple-touch-icon.png`, and `public/manifest.json` references two icon PNGs. None of these files exist.
 - `src/fonts/Geist*.woff` are unused text placeholders, and `command.md` is a log from the original Next.js build. Neither describes the current app.
 
 ---
