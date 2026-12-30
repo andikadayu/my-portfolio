@@ -19,7 +19,11 @@ Compact, verified guidance for OpenCode sessions. `CLAUDE.md` covers the same gr
 - **Dark AND light mode.** An inline script in `index.html` adds `.dark` to `<html>` before first paint (FOUC guard) from `localStorage.theme` / `prefers-color-scheme`; the toggle in `navigation/index.tsx` writes that key. Keep that script in `<head>`; write styles that work in both modes.
 - **SEO lives in `index.html`** (title, meta, Open Graph, JSON-LD Person schema, google-site-verification) — there is no layout/metadata system anymore.
 - **robots.txt / sitemap.xml are static files in `public/`** — edit them directly when sections change.
-- **Security headers are NOT set anywhere in the repo.** They must be configured on the hosting server. Minimum set the old Next.js app enforced: CSP (`default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera/mic/geo off). If adding them to a dev-facing proxy later, remember Vite HMR needs ws:// and `'unsafe-inline'` styles.
+- **Security headers live in `vercel.json`** and apply only on Vercel, not in `npm run dev` or `npm run preview`. The CSP allows only what the site loads today:
+  - `script-src` has no `'unsafe-inline'`. It allows the theme script in `index.html` by SHA-256 hash, so **any edit to that script, whitespace included, needs a new hash** in `vercel.json`. The browser console prints the expected hash when it blocks the script. If the hash is stale, the saved theme silently stops loading.
+  - `style-src 'self'` works because React and Framer Motion set styles through the CSSOM. Injected `<style>` tags, such as Framer Motion's `mode="popLayout"`, would be blocked.
+  - `font-src` needs `data:` because Vite inlines the smallest font subset into the CSS.
+  - A new external image, script, font or API host must be added to the matching directive.
 - Path alias `@/*` → `./src/*` (configured in both `vite.config.ts` and `tsconfig.json` — keep them in sync).
 
 ## Architecture
