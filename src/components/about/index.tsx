@@ -256,11 +256,13 @@ const MicroservicesSchematic = () => {
         >
           <rect
             x="268" y="46" width="84" height="44" rx="2"
-            fill={activeNode === "mq" ? "var(--text-on-accent)" : "var(--bg-base)"}
+            fill="var(--bg-base)"
+            stroke={activeNode === "mq" ? "var(--accent)" : "var(--border-strong)"}
+            strokeWidth={activeNode === "mq" ? "1.75" : "1.25"}
           />
           <text
             x="310" y="72" fontSize="11" fontFamily="'JetBrains Mono Variable', monospace"
-            fill={activeNode === "mq" ? "#ffffff" : "var(--bg-base)"}
+            fill={activeNode === "mq" ? "var(--accent-text)" : "var(--text-primary)"}
             textAnchor="middle"
           >
             Redis / MQ
