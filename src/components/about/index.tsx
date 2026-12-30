@@ -3,14 +3,15 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MapPinIcon } from "@/components/icons";
 
 const roles = [
+  "Full Stack Developer",
+  "Software Engineer",
   "Backend Developer",
-  "Microservices Architect",
   "API Engineer",
-  "Full-Stack Developer",
+  "Microservices Architect",
 ];
 
 const stats = [
-  { value: "4+", label: "Years Production", sub: "Backend, APIs & Full-Stack" },
+  { value: "5+", label: "Years Experience", sub: "Backend, APIs & Full-Stack" },
   { value: "20+", label: "Technologies", sub: "Go, .NET, Next.js, Data & IoT" },
   { value: "10+", label: "Systems Shipped", sub: "Enterprise, Web & Embedded" },
 ];

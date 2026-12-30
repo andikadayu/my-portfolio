@@ -64,7 +64,7 @@ const Experience = () => {
             Work Experience
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
-            Over four years of production engineering across distributed backend services, enterprise web admin, and embedded systems.
+            Over five years of engineering experience across distributed backend services, enterprise web admin, and embedded systems.
           </p>
         </div>
 
