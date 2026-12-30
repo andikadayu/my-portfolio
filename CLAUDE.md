@@ -4,7 +4,7 @@ Personal portfolio of **Muhammad Andika Dayu Anglita Putra**, a backend and full
 
 - **Live URL:** https://andikadayu.my.id
 - **Stack:** Vite 7, React 19, TypeScript 5.9, Tailwind CSS 4, Framer Motion 12
-- **Deploy artifact:** `dist/` (static files). No hosting or CI configuration lives in this repo.
+- **Deploy artifact:** `dist/` (static files). Vercel hosts the site; `vercel.json` sets its response headers. There is no CI configuration in this repo.
 
 `package.json` is the source of truth for versions. Related docs: `PRODUCT.md` (audience, content rules), `DESIGN.md` (visual system), `AGENTS.md` (the same ground as this file, for other agents; keep the two consistent).
 
@@ -30,6 +30,7 @@ Vite 7 needs Node.js 20.19+ or 22.12+.
 
 ```
 index.html                  # Page shell: SEO meta, Open Graph, JSON-LD, theme script
+vercel.json                 # Security headers for the Vercel deployment
 vite.config.ts              # React + Tailwind plugins, @ alias
 tsconfig.json               # Strict TypeScript, @ alias
 public/                     # Copied to dist/ as is: robots.txt, sitemap.xml, manifest.json
@@ -105,7 +106,9 @@ Do not invent project URLs, metrics, clients or testimonials (see `PRODUCT.md`).
 
 ## Security
 
-- This repo sets **no HTTP security headers**. The old Next.js app did, but a static build cannot, so CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` must be set at the host. `AGENTS.md` lists recommended values. A CSP must also allow the inline theme script in `index.html`, by hash or nonce.
+- HTTP security headers, including the CSP, live in `vercel.json`. They apply only on Vercel, not in `npm run dev` or `npm run preview`, so check CSP-sensitive changes on a preview deployment.
+- The CSP allows the inline theme script in `index.html` by SHA-256 hash. **Any edit to that script, whitespace included, needs a new hash** in `vercel.json`, or the saved theme silently stops loading.
+- A new external image, script, font or API host must be added to the matching CSP directive. `AGENTS.md` explains each exception.
 - Everything in `src/`, `public/` and any `VITE_*` variable is public. Never put secrets there.
 - Links with `target="_blank"` keep `rel="noopener noreferrer"`.
 

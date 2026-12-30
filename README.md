@@ -53,9 +53,9 @@ Content is hardcoded in each section's component. [CLAUDE.md](CLAUDE.md) maps ea
 
 ## Deployment
 
-`npm run build` writes plain static files to `dist/`, which any static host can serve.
+The site is hosted on Vercel, which builds a preview for each pull request. `npm run build` writes plain static files to `dist/`.
 
-The repo does not set HTTP security headers. Configure Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy on the host. The Content-Security-Policy must allow the inline theme script in `index.html`.
+Security headers are set in `vercel.json` and apply only on Vercel. On another host, configure the same headers there. The Content-Security-Policy allows the inline theme script in `index.html` by hash, so editing that script means updating the hash.
 
 ## Contact
 
