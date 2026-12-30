@@ -4,21 +4,21 @@
   "description": "Muhammad Andika Dayu Anglita Putra - Experienced Backend Developer with 3+ years expertise in Go, C#, Python, PHP, Laravel, React, and microservices architecture.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#211a13",
-  "theme_color": "#f5eee1",
+  "background_color": "#f4f3ef",
+  "theme_color": "#f4f3ef",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     },
     {
       "src": "/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
   "categories": ["business", "productivity", "portfolio"],

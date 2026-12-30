@@ -29,7 +29,7 @@ Compact, verified guidance for OpenCode sessions. `CLAUDE.md` covers the same gr
 ## Architecture
 - Sections: `src/components/<section>/index.tsx` — `about`, `skills`, `experience`, `projects`, `contact`, `navigation`. Each is a self-contained default-export component with hardcoded data.
 - `src/App.tsx` assembles sections in order (Navigation + About → Skills → Experience → Projects → Contact); `src/main.tsx` mounts `<App/>` into `#root`.
-- `public/manifest.json` is PWA config; its icons (`icon-192x192.png` etc.) don't exist yet in `public/`.
+- `public/manifest.json` is PWA config. Its icons, `favicon.ico`, `apple-touch-icon.png` and the 1200x630 share image `og-image.png` are static files in `public/`; regenerate them if the palette or role changes.
 
 ## Conventions
 - **Icons: inline SVG only, no emoji, no icon library.** Shared icons live in `src/components/icons.tsx` (stroke-based, `currentColor`). GitHub/LinkedIn brand marks are inline in `contact/index.tsx`. Reuse these for new icons; never reintroduce emoji.
