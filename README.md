@@ -1,160 +1,65 @@
-# Andika Dayu - Backend Developer Portfolio
+# Andika Dayu — Portfolio
 
-A modern, responsive portfolio website showcasing the skills and experience of Muhammad Andika Dayu Anglita Putra, a Senior Backend Developer with 3+ years of expertise in Go, C#, Python, PHP, Laravel, and microservices architecture.
+Source for [andikadayu.my.id](https://andikadayu.my.id), the portfolio of Muhammad Andika Dayu Anglita Putra, a full stack developer in Malang, Indonesia.
 
-## 🌟 Features
+It is a static single-page site with five sections: About, Skills, Experience, Projects and Contact.
 
-- **Modern Design**: Glass morphism effects with gradient styling
-- **Responsive**: Optimized for all devices and screen sizes
-- **SEO Optimized**: Comprehensive meta tags, structured data, and semantic HTML
-- **Performance**: Optimized for Core Web Vitals and fast loading
-- **Accessibility**: ARIA labels, semantic markup, and keyboard navigation
-- **PWA Ready**: Manifest file and service worker capabilities
-- **Smooth Animations**: Utilizes Framer Motion for engaging and fluid animations
+## Features
 
-## 🚀 Technologies Used
+- Light and dark themes that follow the system preference and remember a manual choice
+- Responsive layout, keyboard-operable controls and reduced-motion support
+- Interactive microservices diagram and per-project architecture schematics, drawn as inline SVG
+- Self-hosted fonts
+- Search metadata: Open Graph tags, JSON-LD, sitemap and robots.txt
 
-### Frontend
+## Tech stack
 
-- **Next.js 15.4.4** - React framework with SSR/SSG
-- **React 19.1.0** - UI library
-- **TypeScript 5** - Type-safe development
-- **Tailwind CSS** - Utility-first styling
-- **Framer Motion** - Smooth animations and transitions
+| Layer | Technology |
+|---|---|
+| Build | Vite 7 |
+| UI | React 19, TypeScript 5.9 |
+| Styling | Tailwind CSS 4 |
+| Animation | Framer Motion 12 |
+| Fonts | Schibsted Grotesk, JetBrains Mono (Fontsource) |
 
-### SEO & Performance
+## Getting started
 
-- **Structured Data** - Schema.org markup for better search visibility
-- **Open Graph** - Social media sharing optimization
-- **Sitemap & Robots.txt** - Search engine optimization
-- **Web Manifest** - Progressive Web App capabilities
-- **Security Headers** - Enhanced security and performance
-
-## 📊 SEO Features
-
-### Meta Tags & Structured Data
-
-- Comprehensive meta descriptions and keywords
-- Open Graph tags for social media
-- Schema.org Person markup with professional details
-
-### Performance Optimizations
-
-- Image optimization with WebP/AVIF formats
-- Gzip compression enabled
-- Security headers implementation
-- Lazy loading for better Core Web Vitals
-
-### Accessibility
-
-- ARIA labels for screen readers
-- Semantic HTML structure
-- Keyboard navigation support
-- Color contrast compliance
-
-## 🛠️ Development
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
+You need Node.js 20.19+ or 22.12+.
 
 ```bash
-# Clone the repository
-git clone https://github.com/andikadayu/portfolio.git
-
-# Navigate to project directory
-cd portfolio
-
-# Install dependencies
-npm install
-
-# Start development server
+git clone https://github.com/andikadayu/my-portfolio.git
+cd my-portfolio
+npm ci
 npm run dev
 ```
 
-### Build for Production
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks, then builds to `dist/` |
+| `npm run preview` | Serves the built site locally |
 
-```bash
-# Build the application
-npm run build
+## Project structure
 
-# Start production server
-npm run start
+```
+index.html          Page shell, SEO metadata, theme script
+public/             Icons, share image, manifest, robots.txt, sitemap.xml
+src/App.tsx         Section order
+src/index.css       Tailwind import and design tokens
+src/components/     One folder per section, plus shared icons
 ```
 
-## 📱 Sections
+Content is hardcoded in each section's component. [CLAUDE.md](CLAUDE.md) maps each piece of content to its file and lists the code conventions. See [DESIGN.md](DESIGN.md) for the visual system and [PRODUCT.md](PRODUCT.md) for the audience and content rules.
 
-1. **About** - Introduction and professional summary
-2. **Skills** - Technical expertise with proficiency levels
-3. **Experience** - Professional work history and achievements
-4. **Projects** - Portfolio of completed projects
-5. **Contact** - Multiple contact methods and social links
+## Deployment
 
-## 🔧 SEO Configuration
+The site is hosted on Vercel, which builds a preview for each pull request. `npm run build` writes plain static files to `dist/`.
 
-The portfolio includes comprehensive SEO optimizations:
+Security headers are set in `vercel.json` and apply only on Vercel. On another host, configure the same headers there. The Content-Security-Policy allows the inline theme script in `index.html` by hash, so editing that script means updating the hash.
 
-- **Sitemap**: Auto-generated at `/sitemap.xml`
-- **Robots.txt**: Search engine crawler instructions
-- **Structured Data**: JSON-LD markup for rich snippets
-- **Meta Tags**: Optimized for search engines and social sharing
-- **Performance**: Optimized images and lazy loading
+## Contact
 
-## 📞 Contact Information
-
-- **Email**: dikapolk@gmail.com
-- **LinkedIn**: [Muhammad Andika Dayu Anglita Putra](https://www.linkedin.com/in/muhammad-andika-dayu-anglita-putra-796838142/)
-- **GitHub Personal**: [andikadayu](https://github.com/andikadayu)
-- **GitHub Work**: [andikaventuro](https://github.com/andikaventuro)
-- **Telegram**: [@andikadayu](http://t.me/andikadayu)
-- **WhatsApp**: [+62 821-7462-0190](https://wa.me/6282174620190)
-
-## 🏢 Professional Experience
-
-- **Full Stack Developer** at PT Venturo Pro Indonesia (Oct 2022 - Present)
-- **Full Stack Developer** at CV Global Solusindo (Jul 2021 - Feb 2022)
-- **Intern** at PT Internusa Cipta Solusi Perdana (Jun 2019 - Jun 2020)
-
-## 💼 Core Competencies
-
-### Backend Development
-
-- **Languages**: Go, C#, Python, PHP
-- **Frameworks**: Laravel, .NET, FastAPI
-- **Databases**: MongoDB, MySQL, PostgreSQL, Redis
-- **Message Queues**: RabbitMQ
-- **APIs**: REST, GraphQL, gRPC
-
-### Frontend & Full-Stack
-
-- **Libraries/Frameworks**: React, Next.js, Vue.js
-- **Languages**: TypeScript, JavaScript
-- **Styling**: Tailwind CSS, SCSS
-- **State Management**: Redux, Zustand
-
-### DevOps & Tools
-
-- **Containerization**: Docker
-- **Version Control**: Git, GitHub
-- **Development**: VS Code, Postman
-- **Database Management**: MongoDB Compass, phpMyAdmin
-
-## 📈 Performance Metrics
-
-- **Lighthouse Score**: Optimized for 100/100 (Performance, Accessibility, Best Practices, SEO)
-- **Core Web Vitals**: Optimized for LCP, FID, and CLS
-- **Mobile-First**: Responsive design for all devices
-
-## 🔐 Security
-
-- **Security Headers**: X-Frame-Options, X-Content-Type-Options, CSP
-- **HTTPS Only**: Secure connections enforced
-- **Input Validation**: Sanitized user inputs
-- **XSS Protection**: Cross-site scripting prevention
-
----
-
-**Built with ❤️ by Andika Dayu using Next.js and Tailwind CSS**
+- Email: [dikapolk@gmail.com](mailto:dikapolk@gmail.com)
+- Telegram: [@andikadayu](https://t.me/andikadayu)
+- LinkedIn: [Muhammad Andika Dayu Anglita Putra](https://www.linkedin.com/in/muhammad-andika-dayu-anglita-putra-796838142/)
+- GitHub: [andikadayu](https://github.com/andikadayu) (personal), [andikaventuro](https://github.com/andikaventuro) (work)

@@ -1,10 +1,10 @@
 # AGENTS.md — andikadayu/my-portfolio
 
-Compact, verified guidance for OpenCode sessions. All prose docs are stale: **`CLAUDE.md`** describes the old Next.js app (middleware, App Router metadata); **`README.md`** lists Next 15.4.4 / React 19.1.0 — none match the code. Trust this file and the code. (CLAUDE.md's "Content Data Locations" table is the one part still accurate.)
+Compact, verified guidance for OpenCode sessions. `CLAUDE.md` covers the same ground for Claude Code; keep the two consistent. If a doc and the code disagree, trust the code.
 
 ## Stack (verified from package.json)
-- **Vite 7 + React 19.2.4 + TypeScript 5.9**, plain SPA — no framework, no SSR.
-- Tailwind CSS **v4** via `@tailwindcss/vite` (no `postcss.config`) + Framer Motion **12.38**.
+- **Vite 7 + React 19 + TypeScript 5.9**, plain SPA — no framework, no SSR.
+- Tailwind CSS **v4** via `@tailwindcss/vite` (no `postcss.config`) + Framer Motion **12**.
 - Single-page scroll site; all copy hardcoded in components (no CMS/API).
 - Deploy artifact = `dist/` (pure static files).
 
@@ -29,7 +29,7 @@ Compact, verified guidance for OpenCode sessions. All prose docs are stale: **`C
 ## Architecture
 - Sections: `src/components/<section>/index.tsx` — `about`, `skills`, `experience`, `projects`, `contact`, `navigation`. Each is a self-contained default-export component with hardcoded data.
 - `src/App.tsx` assembles sections in order (Navigation + About → Skills → Experience → Projects → Contact); `src/main.tsx` mounts `<App/>` into `#root`.
-- `public/manifest.json` is PWA config; its icons (`icon-192x192.png` etc.) don't exist yet in `public/`.
+- `public/manifest.json` is PWA config. Its icons, `favicon.ico`, `apple-touch-icon.png` and the 1200x630 share image `og-image.png` are static files in `public/`; regenerate them if the palette or role changes.
 
 ## Conventions
 - **Icons: inline SVG only, no emoji, no icon library.** Shared icons live in `src/components/icons.tsx` (stroke-based, `currentColor`). GitHub/LinkedIn brand marks are inline in `contact/index.tsx`. Reuse these for new icons; never reintroduce emoji.
@@ -37,4 +37,4 @@ Compact, verified guidance for OpenCode sessions. All prose docs are stale: **`C
 - Commit style (from git history): Conventional Commits with emoji prefix — `✨ feat:`, `🐛 fix:`, `🔧 chore:`, `build(deps):`.
 
 ## Content edits
-All copy is hardcoded per-section (see `CLAUDE.md` "Content Data Locations" for the file map — paths shifted from `src/app/components/…` to `src/components/…` after the Vite migration).
+All copy is hardcoded per-section (see `CLAUDE.md` "Where content lives" for the file map).

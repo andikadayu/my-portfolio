@@ -1,194 +1,128 @@
 # CLAUDE.md — AI Assistant Guide for andikadayu/my-portfolio
 
-This file provides context for AI assistants working on this codebase.
-
----
-
-## Project Overview
-
-A personal portfolio website for **Muhammad Andika Dayu Anglita Putra**, a backend developer based in Malang, Indonesia. The site is a static single-page application (SPA) with smooth-scroll section navigation — no routing or external APIs involved.
+Personal portfolio of **Muhammad Andika Dayu Anglita Putra**, a full stack developer in Malang, Indonesia. It is a static, single-page scroll site: no router, server, database, API or CMS.
 
 - **Live URL:** https://andikadayu.my.id
-- **Owner email:** dikapolk@gmail.com
-- **Stack:** Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion
+- **Stack:** Vite 7, React 19, TypeScript 5.9, Tailwind CSS 4, Framer Motion 12
+- **Deploy artifact:** `dist/` (static files). Vercel hosts the site; `vercel.json` sets its response headers. There is no CI configuration in this repo.
+
+`package.json` is the source of truth for versions. Related docs: `PRODUCT.md` (audience, content rules), `DESIGN.md` (visual system), `AGENTS.md` (the same ground as this file, for other agents; keep the two consistent).
 
 ---
 
-## Repository Structure
-
-```
-my-portfolio/
-├── src/
-│   ├── app/
-│   │   ├── components/          # One folder per section, each has index.tsx
-│   │   │   ├── navigation/      # Fixed top navbar with glass morphism
-│   │   │   ├── about/           # Hero section with animated gradient text
-│   │   │   ├── skills/          # Skill categories with icon grid
-│   │   │   ├── experience/      # Timeline of work history
-│   │   │   ├── projects/        # Project cards grid
-│   │   │   └── contact/         # Contact cards + social links + footer
-│   │   ├── fonts/               # Self-hosted Geist WOFF font files
-│   │   ├── globals.css          # Global styles, CSS variables, dark mode
-│   │   ├── layout.tsx           # Root layout: meta tags, JSON-LD, fonts
-│   │   ├── page.tsx             # Assembles all section components in order
-│   │   ├── loading.tsx          # Loading state UI
-│   │   ├── not-found.tsx        # 404 page
-│   │   ├── robots.ts            # robots.txt generation
-│   │   └── sitemap.ts           # sitemap.xml generation
-│   └── middleware.ts            # Security + cache headers for all routes
-├── public/                      # Static assets (SVGs, manifest.json)
-├── next.config.ts               # Image optimization, security headers, redirect
-├── tailwind.config.ts           # Dark mode class strategy, gradient extensions
-├── tsconfig.json                # Strict TS, path alias @/* → ./src/*
-├── eslint.config.mjs            # next/core-web-vitals + next/typescript rules
-└── postcss.config.mjs           # PostCSS with autoprefixer
-```
-
----
-
-## Tech Stack
-
-| Layer | Technology | Version |
-|---|---|---|
-| Framework | Next.js (App Router) | 15.4.8 |
-| UI | React | 19.1.0 |
-| Language | TypeScript | 5 |
-| Styling | Tailwind CSS | 3.4.17 |
-| Animations | Framer Motion | 12.23.9 |
-| Fonts | Geist + GeistMono (WOFF) | — |
-| Bundler (dev) | Turbopack | built-in |
-
----
-
-## Development Commands
+## Commands
 
 ```bash
-npm run dev      # Start dev server with Turbopack (fast HMR)
-npm run build    # Production build
-npm run start    # Serve the production build locally
-npm run lint     # Run ESLint
+npm ci           # Install the locked dependencies
+npm run dev      # Vite dev server with HMR
+npm run build    # tsc --noEmit, then vite build → dist/
+npm run preview  # Serve dist/ locally
+npm audit        # Check dependencies for known vulnerabilities
 ```
 
-> There is no test suite configured. `npm test` does not exist.
+There is no test suite and no linter. **`npm run build` is the verification gate**; also check visual changes in a browser, in both themes and at mobile width.
+
+Vite 7 needs Node.js 20.19+ or 22.12+.
 
 ---
 
-## Key Conventions
+## Structure
 
-### Component Pattern
-- Every section lives in `src/app/components/<section>/index.tsx`
-- All components use `"use client"` — the site is fully client-side rendered
-- Each component is a default export and a self-contained React function component
-- Data (skills, experience, projects) is **hardcoded** inside the component file as a `const` array — there is no CMS or external data source
+```
+index.html                  # Page shell: SEO meta, Open Graph, JSON-LD, theme script
+vercel.json                 # Security headers for the Vercel deployment
+vite.config.ts              # React + Tailwind plugins, @ alias
+tsconfig.json               # Strict TypeScript, @ alias
+public/                     # Copied to dist/ as is: icons, share image, manifest.json, robots.txt, sitemap.xml
+src/
+├── main.tsx                # Loads fonts and index.css, mounts <App/>
+├── App.tsx                 # Section order, MotionConfig
+├── index.css               # Tailwind import, theme tokens, shared classes
+└── components/
+    ├── icons.tsx           # Shared inline SVG icons
+    ├── navigation/index.tsx
+    ├── about/index.tsx
+    ├── skills/index.tsx
+    ├── experience/index.tsx
+    ├── projects/index.tsx
+    └── contact/index.tsx   # Also the page footer
+```
+
+---
+
+## Where content lives
+
+All copy is hardcoded, mostly in typed or inferred `const` arrays at the top of each component. Read the array before editing; its shape is defined there.
+
+| Content | Location |
+|---|---|
+| Hero copy, CTAs | JSX in `src/components/about/index.tsx` |
+| Roles, stats, profile table, topology diagram | `roles`, `stats`, `profileRows`, `nodeSpecs` in `src/components/about/index.tsx` |
+| Skills | `skillLayers` in `src/components/skills/index.tsx` |
+| Work history | `experiences` in `src/components/experience/index.tsx` |
+| Projects | `projects` in `src/components/projects/index.tsx` |
+| Contact and social links | `contactMethods`, `socialLinks` in `src/components/contact/index.tsx` |
+| Navigation links | `navLinks` in `src/components/navigation/index.tsx` |
+| SEO meta, Open Graph, JSON-LD | `index.html` |
+| Icons, share image, crawler files, PWA manifest | `public/` |
+
+Some facts appear in several places. When the job title, employer, years of experience or a contact link changes, check the components, `index.html`, `public/manifest.json`, `PRODUCT.md` and `README.md`. The share image `public/og-image.png` also shows the job title. When a section `id` changes, update `navLinks` and `public/sitemap.xml`.
+
+Do not invent project URLs, metrics, clients or testimonials (see `PRODUCT.md`).
+
+---
+
+## Conventions
+
+### Components
+- One folder per section, one self-contained default export, assembled in `src/App.tsx`.
+- Import from `src/` with `@/*`. The alias is defined in both `vite.config.ts` and `tsconfig.json`; keep them in sync.
+- This is not Next.js: do not add `"use client"`, `next/*` imports, a metadata API or middleware.
 
 ### Styling
-- **Tailwind CSS only** — no CSS modules, no styled-components
-- Dark mode is enforced globally; there is no light mode
-  - CSS variable `--foreground: #f8fafc`, `--background: #0f172a`
-  - All pages use `dark` class on `<html>` element
-- Two shared utility classes in `globals.css`:
-  - `.glass-effect` — backdrop blur + semi-transparent white background
-  - `.gradient-text` — gradient background clipped to text
+- Tailwind 4 is configured in CSS. There is no `tailwind.config` or PostCSS config; add theme values to `@theme` in `src/index.css`.
+- Use the semantic variables, for example `bg-[var(--bg-card)]` or `text-[var(--text-muted)]`, rather than hex values. They are defined in `:root` and overridden in `.dark`.
+- Use `--accent-text` for accent-coloured text and `--text-on-accent` for text on accent surfaces. The pairs were chosen for WCAG AA contrast.
+- Shared classes: `.spec-panel`, `.spec-nav`, `.font-mono-code`, `.pulse-soft`.
+- Tailwind scans the whole repo for class names, Markdown included, so a docs edit can slightly change the generated CSS.
+- Read `DESIGN.md` before changing the look: hairline borders, 2px radius, matte surfaces.
 
-### Animations
-- **Framer Motion** is used for all animations — no CSS keyframes for interactive content
-- Standard patterns used across components:
-  - `whileInView` + `viewport={{ once: true }}` for scroll-triggered reveals
-  - `initial={{ opacity: 0, y: 30 }}` → `animate={{ opacity: 1, y: 0 }}`
-  - `staggerChildren` on parent `motion.div` to sequence child entries
-  - `whileHover={{ scale: 1.05 }}` or translate for card hover effects
-  - `transition={{ type: "spring", stiffness: 300, damping: 30 }}` for physics-based motion
+### Light and dark themes
+- Both themes are supported, so every change must work in both.
+- The inline script in the `<head>` of `index.html` sets `.dark` on `<html>` before first paint, from `localStorage.theme` or else the system preference. Keep it inline and in `<head>`, or the page flashes the wrong theme.
+- The toggle in `navigation/index.tsx` writes `localStorage.theme`.
 
-### TypeScript
-- Strict mode is enabled
-- Path alias: `@/*` resolves to `./src/*`
-- All component props and data structures should be typed
+### Fonts and icons
+- Schibsted Grotesk and JetBrains Mono are self-hosted through `@fontsource-variable/*`, imported in `src/main.tsx`.
+- Icons are inline SVG using `currentColor`. Reuse `src/components/icons.tsx`; do not add emoji or an icon library.
 
-### SEO & Metadata
-- All meta tags, Open Graph, and JSON-LD structured data live in `src/app/layout.tsx`
-- `robots.ts` and `sitemap.ts` generate files dynamically at build time
-- Do not hardcode robots/sitemap content in `public/` — use the TypeScript generators
-
-### Security Headers
-- Security headers are applied in two places:
-  1. `next.config.ts` — static headers via `headers()` config
-  2. `src/middleware.ts` — dynamic headers applied at runtime
-- Do not remove CSP, X-Frame-Options, or XSS protection headers
+### Animation and accessibility
+- Use Framer Motion. Scroll reveals use `whileInView` with `viewport={{ once: true }}`.
+- Cubic-bezier `ease` arrays inside a `Variants` object need `as const`, or type-checking fails.
+- Respect reduced motion. `MotionConfig reducedMotion="user"` covers transforms only; guard timers and looping animations with `useReducedMotion()`, and CSS animations with a media query.
+- Keep interactive SVG elements usable by keyboard, as in the topology diagram in `about/index.tsx`.
 
 ---
 
-## Content Data Locations
+## Security
 
-All portfolio content is static and hardcoded. To update personal information:
-
-| Content | File |
-|---|---|
-| Name, title, bio, CTAs | `src/app/components/about/index.tsx` |
-| Skills and categories | `src/app/components/skills/index.tsx` |
-| Work experience timeline | `src/app/components/experience/index.tsx` |
-| Projects list | `src/app/components/projects/index.tsx` |
-| Contact links, social media | `src/app/components/contact/index.tsx` |
-| SEO meta, JSON-LD, Open Graph | `src/app/layout.tsx` |
-| PWA config | `public/manifest.json` |
+- HTTP security headers, including the CSP, live in `vercel.json`. They apply only on Vercel, not in `npm run dev` or `npm run preview`, so check CSP-sensitive changes on a preview deployment.
+- The CSP allows the inline theme script in `index.html` by SHA-256 hash. **Any edit to that script, whitespace included, needs a new hash** in `vercel.json`, or the saved theme silently stops loading.
+- A new external image, script, font or API host must be added to the matching CSP directive. `AGENTS.md` explains each exception.
+- Everything in `src/`, `public/` and any `VITE_*` variable is public. Never put secrets there.
+- Links with `target="_blank"` keep `rel="noopener noreferrer"`.
 
 ---
 
-## Data Structures
+## Known gaps
 
-### Skill
-```typescript
-{ name: string; icon: string }  // icon is an emoji string
-```
-Grouped by: `{ category: string; color: string; skills: Skill[] }`
-
-### Experience
-```typescript
-{
-  title: string;
-  company: string;
-  period: string;
-  duration: string;
-  description: string;
-  skills: string[];
-  gradient: string;  // Tailwind gradient classes
-}
-```
-
-### Project
-```typescript
-{
-  title: string;
-  description: string;
-  tech: string[];
-  image: string;  // URL or placeholder path
-  link: string;
-}
-```
+- `src/fonts/Geist*.woff` are unused text placeholders, and `command.md` is a log from the original Next.js build. Neither describes the current app.
 
 ---
 
-## Next.js Configuration Notes
+## Commit messages
 
-- **ESLint is disabled during builds** (`eslint: { ignoreDuringBuilds: true }`) — run `npm run lint` separately
-- Image optimization supports `webp` and `avif` formats
-- A redirect exists: `/home` → `/` (permanent 301)
-- The `X-Powered-By` header is removed for security
-
----
-
-## What This Project Is NOT
-
-- Not a multi-page app — all sections are on a single scrollable page
-- No database, no backend API, no authentication
-- No CMS integration — all content is in source code
-- No light/dark mode toggle — dark mode only
-- No i18n — English only
-
----
-
-## Commit Message Style
-
-Existing commits use the **Conventional Commits** format with emoji prefixes:
+Conventional Commits with an emoji prefix:
 
 ```
 ✨ feat: <description>
@@ -196,5 +130,3 @@ Existing commits use the **Conventional Commits** format with emoji prefixes:
 🔧 chore: <description>
 build(deps): <description>
 ```
-
-Follow the same convention when committing changes.
