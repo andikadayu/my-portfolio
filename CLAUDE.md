@@ -4,7 +4,7 @@ Personal portfolio of **Muhammad Andika Dayu Anglita Putra**, a full stack devel
 
 - **Live URL:** https://andikadayu.my.id
 - **Stack:** Vite 7, React 19, TypeScript 5.9, Tailwind CSS 4, Framer Motion 12
-- **Deploy artifact:** `dist/` (static files). Vercel hosts the site; `vercel.json` sets its response headers. There is no CI configuration in this repo.
+- **Deploy artifact:** `dist/` (static files). Vercel hosts the site; `vercel.json` sets its response headers and redirects. There is no CI configuration in this repo.
 
 `package.json` is the source of truth for versions. Related docs: `PRODUCT.md` (audience, content rules), `DESIGN.md` (visual system), `AGENTS.md` (the same ground as this file, for other agents; keep the two consistent).
 
@@ -30,7 +30,7 @@ Vite 7 needs Node.js 20.19+ or 22.12+.
 
 ```
 index.html                  # Page shell: SEO meta, Open Graph, JSON-LD, theme script
-vercel.json                 # Security headers for the Vercel deployment
+vercel.json                 # Security headers and redirects for the Vercel deployment
 vite.config.ts              # React + Tailwind plugins, @ alias
 tsconfig.json               # Strict TypeScript, @ alias
 public/                     # Copied to dist/ as is: icons, share image, manifest.json, robots.txt, sitemap.xml
