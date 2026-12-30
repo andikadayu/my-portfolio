@@ -10,7 +10,7 @@ const roles = [
 ];
 
 const stats = [
-  { value: "3+", label: "Years Production", sub: "Backend, APIs & Full-Stack" },
+  { value: "4+", label: "Years Production", sub: "Backend, APIs & Full-Stack" },
   { value: "20+", label: "Technologies", sub: "Go, .NET, Next.js, Data & IoT" },
   { value: "10+", label: "Systems Shipped", sub: "Enterprise, Web & Embedded" },
 ];

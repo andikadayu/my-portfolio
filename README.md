@@ -1,6 +1,6 @@
 # Andika Dayu - Backend Developer Portfolio
 
-A modern, responsive portfolio website showcasing the skills and experience of Muhammad Andika Dayu Anglita Putra, a Senior Backend Developer with 3+ years of expertise in Go, C#, Python, PHP, Laravel, and microservices architecture.
+A modern, responsive portfolio website showcasing the skills and experience of Muhammad Andika Dayu Anglita Putra, a Senior Backend Developer with 4+ years of expertise in Go, C#, Python, PHP, Laravel, and microservices architecture.
 
 ## 🌟 Features
 

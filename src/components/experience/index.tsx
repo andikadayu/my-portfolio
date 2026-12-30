@@ -6,7 +6,7 @@ const experiences = [
     title: "Full Stack Developer",
     company: "PT Venturo Pro Indonesia",
     period: "Oct 2022 – Present",
-    duration: "2+ years",
+    duration: "4+ years",
     description:
       "Build and optimize APIs using Go and C# .NET. Work with microservices, RabbitMQ, gRPC, MongoDB, and Redis Cache. Develop web admin applications using Next.js, Tailwind, Shadcn, and Redux.",
     highlights: [
@@ -64,7 +64,7 @@ const Experience = () => {
             Work Experience
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md">
-            Over three years of production engineering across distributed backend services, enterprise web admin, and embedded systems.
+            Over four years of production engineering across distributed backend services, enterprise web admin, and embedded systems.
           </p>
         </div>
 
